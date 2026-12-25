@@ -1,0 +1,42 @@
+#reference{display:block;width:100%;height:100%;image-rendering:auto}
+#reference[hidden],#refEditor [hidden]{display:none}
+#refButton,#refLayer{font-size:14px;background:#264c60;color:#9ef1d4;border-color:#66b9a6}
+#refButton.hasRef{color:#182541;background:var(--mint)}
+#refButton svg{display:inline-block;width:20px;height:20px;vertical-align:middle;margin:0 5px 0 0}
+#refLayer{width:100%;margin:12px 0 3px}
+dialog.refModal{width:min(94vw,760px)}
+#refLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(236px,.86fr);gap:18px;align-items:center}
+.refStage{position:relative;overflow:hidden;border:2px solid #8faab6;border-radius:12px;box-shadow:0 3px #c2cdc9}
+#refCanvas{display:block;width:100%;aspect-ratio:1;touch-action:none;image-rendering:auto;-webkit-touch-callout:none}
+#refEmpty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;position:absolute;inset:0;background:#fcf9edd4;pointer-events:none;text-align:center}
+#refEmpty span{font-size:13px;color:#48627c}
+.refActions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.refActions button,#refCenter{flex:1;min-height:44px;font-size:14px;padding:7px 9px}
+#refDelete{background:#873f43;flex:0 1 68px}
+#refMsg{color:#774121;min-height:25px;text-align:center;font-size:13px;margin:12px 0}
+#refControls label{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap;margin:7px 0}
+#refControls input[type=range]{margin:0;flex:1;min-width:0;height:40px;padding:0;accent-color:#287067;background:none}
+#refControls output{min-width:42px;text-align:right}
+#refCenter{background:transparent;border:1px solid #91a1b6;color:var(--navy);box-shadow:0 2px #becbd8;width:100%}
+#refEditor>p{margin:14px 0;font-size:13px}
+@media(max-width:880px),(max-height:530px){
+ #refButton{padding:4px 7px;font-size:13px}
+ #refButton svg{width:17px;height:17px;margin-right:3px}
+}
+@media(max-width:600px){
+ dialog.refModal{padding:14px}
+ #refLayout{grid-template-columns:100%;gap:10px}
+ #refEditor h2{font-size:17px;margin:0 0 8px}
+ .refStage{width:min(100%,32vh,320px);width:min(100%,32dvh,320px);margin:auto}
+ #refControls label{margin:2px 0}
+ #refMsg{min-height:0;margin:7px 0}
+ #refEditor>p{margin:9px 0}
+ #refControls input[type=range]{height:34px}
+ #refEditor .refActions:last-child{position:sticky;bottom:-14px;background:var(--paper);padding:7px 0 10px}
+}
+@media(max-width:410px){
+ #size{display:none}section .bar{justify-content:space-evenly}
+}
+@media(max-width:350px){
+ #refButton svg{display:none}section .bar{gap:2px;padding-inline:1px}section button{padding-inline:4px}
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>キャラ工房 ｜ ラクガキ戦線</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="survey.css">
+<body>
+<header><div class="brand"><canvas class=fox></canvas><div><small>ラクガキ戦線</small>キャラ工房</div></div>
+<button id=help aria-label="描き方・参加とプライバシー">？</button><button id=library>作品帳</button><button id=newArt>＋ 新規</button><button class=gold id=done>完成！</button></header>
+<main>
+<aside id=left>
+<h3>描く道具</h3><div id=tools></div>
+<div id=width><label for=brush>太さ</label><input type=range min=1 max=25 value=3 id=brush><output id=px></output></div>
+<h3>インク</h3><div id=colors></div>
+<div class=custom><input type=color id=ink value="#ef5967" aria-label="自由に色を選択"><label for=ink id=hex></label></div>
+</aside>
+<section>
+<div class=bar><button id=undo aria-label="元に戻す">↶</button><button id=redo aria-label="やり直す">↷</button><span id=size></span>
+<button id=refButton aria-label="下絵画像を追加・調整"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="M3 18l5-5 4 3 5-6 5 7"/></svg>下絵</button>
+<button id=grid>格子</button><button id=minus aria-label="縮小">−</button><button id=fit>100%</button><button id=plus aria-label="拡大">＋</button></div>
+<div id=desk><div id=backboard><canvas id=reference width=1024 height=1024 hidden></canvas></div><canvas id=paper></canvas><div id=lines></div><div id=cursor></div></div>
+<footer><span id=tip>２本指かホイールで拡大 ・ 移動ツールで紙を移動</span><span id=state role=status></span></footer>
+</section>
+<aside id=right><h3>仕上がり</h3><canvas id=preview></canvas>
+<div class=bar><strong>レイヤー</strong><button id=add>＋</button></div>
+<div id=layers></div>
+<div class=bar><button id=up>↑</button><button id=down>↓</button><button id=del>削除</button></div>
+<button id=refLayer>＋ 下絵を追加</button>
+<button id=png>PNGを保存</button></aside>
+<nav><button id=mobileLayer>重ねる</button><button id=mobilePNG>PNG</button></nav>
+</main>
+<dialog id=modal><div id=inside></div></dialog>
+<div id=notice role=status hidden></div>
+<script src="survey.js"></script><script src="reference.js"></script><script src="app.js"></script></body></html>
